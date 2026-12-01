@@ -1,0 +1,82 @@
+# 글라스온안경 (렌즈미 광주상무점) — https://optician81.github.io/
+# 검색 엔진과 AI 검색·학습 크롤러를 모두 허용합니다. (전체 허용이므로 경로 제한 없음)
+# 매장 사진은 /images/ 아래에 있으며, AI 검색이 사진 설명(alt)을 읽을 수 있도록 이미지 크롤러도 허용합니다.
+# 마지막 갱신: 2026-12-01
+
+# --- 일반 검색 엔진 ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# --- AI 검색 / AI 크롤러 ---
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Grok
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+# --- 그 외 모든 크롤러 ---
+User-agent: *
+Allow: /
+
+# 사이트맵 (GitHub Pages 배포 주소 기준)
+Sitemap: https://optician81.github.io/sitemap.xml

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://optician81.github.io/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/store-front-glasson-lensme.jpg</image:loc>
+      <image:title>글라스온안경(렌즈미 광주상무점) 매장 외관</image:title>
+      <image:caption>광주 서구 상무중앙로 71, 상무주차빌딩 1층 매장 정면. 누진다초점 안경 전문점, 오클리·메타 AI글래스 공식 매장 표기.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/ai-glasses-oakley-rayban-corner.jpg</image:loc>
+      <image:title>AI글래스 코너 — 오클리 메타·레이밴 메타</image:title>
+      <image:caption>레이밴 메타 포스터와 오클리 메타 HSTN 진열, 루디프로젝트 스포츠 안경.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/eyeglasses-wall-stellest.jpg</image:loc>
+      <image:title>안경테 진열대와 스텔리스트 근시억제 렌즈 안내</image:title>
+      <image:caption>뿔테 안경 진열대와 에실로 스텔리스트(Stellest) 근시억제 안경렌즈 안내 화면.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/sunglasses-boss-vivienne-certificate.jpg</image:loc>
+      <image:title>브랜드 선글라스 진열과 렌즈 스페셜리스트 수료증</image:title>
+      <image:caption>보스, 비비안 웨스트우드 등 브랜드 선글라스와 렌즈 스페셜리스트 수료증.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/sunglasses-tomford-wall.jpg</image:loc>
+      <image:title>톰포드 선글라스 진열장</image:title>
+      <image:caption>톰포드(TOM FORD) 선글라스 전용 진열장과 페라가모 케이스.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/sunglasses-balenciaga-wall.jpg</image:loc>
+      <image:title>선글라스 월과 바리락스 스페셜리스트 인증패</image:title>
+      <image:caption>발렌시아가 등 브랜드 선글라스 진열 벽과 에실로 바리락스 스페셜리스트 인증패.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/prescription-swim-goggles-masks.jpg</image:loc>
+      <image:title>도수 수경·도수 스노클 마스크 코너</image:title>
+      <image:caption>배럴 도수 스윔 고글, 아레나 도수제작 스노클·다이빙 마스크.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/contact-lens-torica-display.jpg</image:loc>
+      <image:title>렌즈미 콘택트렌즈 — 난시교정 토리카</image:title>
+      <image:caption>렌즈미 매장의 난시교정 토리카(TORICA) 안내와 렌즈 카탈로그.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/contact-lens-claren-display.jpg</image:loc>
+      <image:title>클라렌·렌즈미 콘택트렌즈 진열</image:title>
+      <image:caption>클라렌 컬러렌즈와 렌즈미 원데이·한달착용 콘택트렌즈 카탈로그.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://optician81.github.io/images/og-glasson-optics.jpg</image:loc>
+      <image:title>글라스온안경 대표 이미지</image:title>
+      <image:caption>광주 상무지구 글라스온안경 매장 외관 대표 이미지.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://optician81.github.io/llms.txt</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>
