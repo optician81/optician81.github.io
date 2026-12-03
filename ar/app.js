@@ -774,7 +774,7 @@ async function ensureLandmarker() {
     const { FaceLandmarker, FilesetResolver } = await import(CFG.mpBundle);
     showLoading('얼굴 추적 AI 준비 중…', 42);
 
-    const fileset = await FilesetResolver.forVisionTasks(CFG.wasm);
+    const fileset = await FilesetResolver.forVisionTasks(CFG.wasmBase);
     const build = (delegate) =>
       FaceLandmarker.createFromOptions(fileset, {
         baseOptions: { modelAssetPath: CFG.modelUrl, delegate },
@@ -865,6 +865,7 @@ async function startCamera() {
 
 function handleStartError(err) {
   console.error('[ar] 시작 실패', err);
+  logError('camera', (err && (err.stack || err.message)) || String(err));
   const name = (err && err.name) || '';
   if (err && err.message === 'INSECURE') {
     showError('이 주소에서는 카메라를 쓸 수 없어요', 'https:// 주소나 localhost에서 열어 주세요.');
@@ -924,6 +925,7 @@ async function startDemo() {
     if (!pose.ready) toast('샘플 사진에서 얼굴을 찾지 못했어요', 3000);
   } catch (err) {
     console.error('[ar] 샘플 모드 실패', err);
+    logError('demo', (err && (err.stack || err.message)) || String(err));
     showError('샘플 화면을 여는 데 실패했어요', '잠시 후 다시 시도해 주세요.');
   }
 }
