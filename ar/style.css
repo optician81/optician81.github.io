@@ -69,9 +69,11 @@ body { overflow: hidden; }
   padding: 5px 11px;
   border-radius: 999px;
   white-space: nowrap;
-  transition: opacity .2s;
+  opacity: 0;
+  transition: opacity .25s;
 }
-#app[data-state="idle"] .model-chip { opacity: 0; }
+#app[data-state="live"] .model-chip,
+#app[data-state="demo"] .model-chip { opacity: 1; }
 
 /* ---------- 무대 ---------- */
 .stage {

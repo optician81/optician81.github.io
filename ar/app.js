@@ -976,8 +976,8 @@ function selectModel(i) {
 
 function bindUI() {
   $('btnStart').addEventListener('click', startCamera);
-  $('btnDemo').addEventListener('click', startDemo);
-  $('btnDemo2').addEventListener('click', startDemo);
+  $('btnDemo').addEventListener('click', () => startDemo());
+  $('btnDemo2').addEventListener('click', () => startDemo());
   $('btnRetry').addEventListener('click', () => startCamera());
 
   els.carousel.addEventListener('click', (e) => {
