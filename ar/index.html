@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#0a0b0d" />
+<title>3D 가상피팅 · 글라스온안경</title>
+<meta name="description" content="글라스온안경(렌즈미 광주상무점) 3D 가상피팅 — 카메라로 실시간 안경 착용을 확인해 보세요." />
+<link rel="stylesheet" href="./style.css" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://storage.googleapis.com" crossorigin />
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="app" data-state="idle">
+
+  <!-- ===== 상단 바 ===== -->
+  <header class="topbar">
+    <a class="brand" href="https://optician81.github.io/" aria-label="글라스온안경 홈으로">
+      <span class="brand-name">글라스온안경</span>
+      <span class="brand-sub">3D 가상피팅</span>
+    </a>
+    <div class="model-chip" id="modelChip">GG-W403 C1</div>
+  </header>
+
+  <!-- ===== 무대 ===== -->
+  <main class="stage" id="stage">
+    <div class="camera-wrap" id="cameraWrap">
+      <canvas id="gl" aria-label="실시간 안경 가상피팅 화면"></canvas>
+    </div>
+
+    <!-- 랜딩 -->
+    <section class="panel landing" id="landing">
+      <div class="landing-inner">
+        <div class="landing-emoji" aria-hidden="true">🕶️</div>
+        <h1>얼굴에 안경을<br />바로 얹어 보세요</h1>
+        <p class="lead">
+          카메라로 얼굴을 비추면 고개를 돌려도 안경이<br />
+          같이 따라 움직이는 실시간 3D 가상피팅이에요.
+        </p>
+        <button class="btn-primary" id="btnStart" type="button">
+          <span class="ico" aria-hidden="true">📷</span>
+          카메라로 AR 피팅 시작
+        </button>
+        <button class="btn-ghost" id="btnDemo" type="button">카메라 없이 샘플 사진으로 보기</button>
+        <p class="fineprint">영상은 이 브라우저 안에서만 처리되고 어디에도 저장·전송되지 않아요.</p>
+      </div>
+    </section>
+
+    <!-- 로딩 -->
+    <section class="panel loading" id="loading" hidden>
+      <div class="loader-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="loading-text" id="loadingText">얼굴 추적 AI 불러오는 중…</p>
+        <div class="bar"><i id="loadingBar"></i></div>
+        <p class="loading-hint">처음 한 번만 받아오면 다음부터는 빨라요.</p>
+      </div>
+    </section>
+
+    <!-- 에러 -->
+    <section class="panel errorpanel" id="errorPanel" hidden>
+      <div class="error-box">
+        <div class="error-icon" aria-hidden="true">⚠️</div>
+        <h2 id="errorTitle">카메라를 열 수 없어요</h2>
+        <p id="errorBody"></p>
+        <button class="btn-primary" id="btnRetry" type="button">다시 시도</button>
+        <button class="btn-ghost" id="btnDemo2" type="button">샘플 사진으로 보기</button>
+      </div>
+    </section>
+
+    <!-- 데모 배지 -->
+    <div class="demo-badge" id="demoBadge" hidden>샘플 사진 모드</div>
+
+    <!-- 가이드 -->
+    <div class="hint" id="hint" hidden>얼굴을 화면 안에 맞춰 주세요</div>
+  </main>
+
+  <!-- ===== 하단 조작 ===== -->
+  <footer class="dock" id="dock" hidden>
+    <div class="carousel" id="carousel" role="tablist" aria-label="안경테 선택">
+      <button class="frame-btn is-active" type="button" data-model="0" role="tab" aria-selected="true">
+        <span class="frame-thumb thumb-combi" aria-hidden="true"></span>
+        <span class="frame-label">GG-W403<em>콤비 라운드</em></span>
+      </button>
+      <button class="frame-btn" type="button" data-model="1" role="tab" aria-selected="false">
+        <span class="frame-thumb thumb-square" aria-hidden="true"></span>
+        <span class="frame-label">클래식<em>블랙 스퀘어</em></span>
+      </button>
+      <button class="frame-btn" type="button" data-model="2" role="tab" aria-selected="false">
+        <span class="frame-thumb thumb-brow" aria-hidden="true"></span>
+        <span class="frame-label">하금테<em>골드 브로우</em></span>
+      </button>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn" id="btnAdjust" type="button" aria-expanded="false">
+        <span class="ico" aria-hidden="true">⚙︎</span><span>조절</span>
+      </button>
+      <button class="shutter" id="btnShot" type="button" aria-label="사진 찍기">
+        <span></span>
+      </button>
+      <button class="action-btn" id="btnSwap" type="button">
+        <span class="ico" aria-hidden="true">⟲</span><span>초기화</span>
+      </button>
+    </div>
+
+    <div class="adjust" id="adjust" hidden>
+      <label class="slider">
+        <span>높이</span>
+        <input type="range" id="rangeY" min="-1.2" max="1.2" step="0.05" value="0" />
+      </label>
+      <label class="slider">
+        <span>크기</span>
+        <input type="range" id="rangeS" min="0.86" max="1.18" step="0.01" value="1" />
+      </label>
+      <button class="btn-tiny" id="btnResetAdjust" type="button">기본값</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<video id="video" playsinline muted autoplay class="hidden-video"></video>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
