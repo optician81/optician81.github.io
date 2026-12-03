@@ -593,16 +593,18 @@ function makeBrowline() {
   const p = 2.7;
 
   const lensGeo = new THREE.ShapeGeometry(new THREE.Shape(sePoints(rx - 0.1, ry - 0.1, p, 96)), 10);
-  const browGeo = extrudeBand(rx + 0.14, ry + 0.1, rx - 0.42, ry - 0.62, p, -0.04, Math.PI + 0.04, 0.44, 0.045);
-  const browTrim = sePoints(rx + 0.2, ry + 0.16, p, 44, Math.PI * 0.02, Math.PI * 0.98, false);
-  const lowerRim = sePoints(rx, ry, p, 48, Math.PI + 0.02, Math.PI * 2 - 0.02, false);
+  const A0 = Math.PI * 0.15;
+  const A1 = Math.PI * 0.85;
+  const browGeo = extrudeBand(rx + 0.12, ry + 0.08, rx - 0.34, ry - 0.5, p, A0, A1, 0.42, 0.04);
+  const browTrim = sePoints(rx + 0.12, ry + 0.08, p, 44, A0, A1, false);
+  const lowerRim = sePoints(rx, ry, p, 56, A1 - Math.PI * 2, A0, false);
 
   for (const side of [-1, 1]) {
     const brow = new THREE.Mesh(browGeo, M.plastic);
     brow.position.x = side * cx;
     g.add(brow);
 
-    const trim = new THREE.Mesh(tubeFrom2D(browTrim, 0.032, false, 60, 6), M.gold);
+    const trim = new THREE.Mesh(tubeFrom2D(browTrim, 0.036, false, 60, 6), M.gold);
     trim.position.set(side * cx, 0, 0);
     g.add(trim);
 
