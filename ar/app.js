@@ -128,6 +128,7 @@ function toast(msg, ms = 2200) {
 
 function setPhase(phase) {
   state.phase = phase;
+  refreshDebug();
   els.app.dataset.state = phase;
   els.landing.hidden = phase !== 'idle';
   els.loading.hidden = phase !== 'loading';
@@ -340,7 +341,7 @@ function sePoints(rx, ry, p, n = 128, a0 = 0, a1 = Math.PI * 2, closed = true) {
 
 function tubeFrom2D(points, radius, closed = true, tubular = 160, radial = 8) {
   const v3 = points.map((p) => new THREE.Vector3(p.x, p.y, 0));
-  const curve = new THREE.CatmullRomCurve3(v3, closed, 'catmullrom', 0.0);
+  const curve = new THREE.CatmullRomCurve3(v3, closed, 'centripetal');
   return new THREE.TubeGeometry(curve, tubular, radius, radial, closed);
 }
 
