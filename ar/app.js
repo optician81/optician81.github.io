@@ -186,8 +186,8 @@ function initMaterials() {
     envMapIntensity: 1.8,
   });
   M.pad = new THREE.MeshPhysicalMaterial({
-    color: 0xf2f6ff, metalness: 0, roughness: 0.12, transparent: true, opacity: 0.42,
-    clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide,
+    color: 0xeaf1ff, metalness: 0, roughness: 0.1, transparent: true, opacity: 0.22,
+    clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide, depthWrite: false,
   });
   // 머리 가림용 오클루더 (색은 안 그리고 깊이만 기록)
   M.occluderBack = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, side: THREE.BackSide });
@@ -349,6 +349,25 @@ function tubeFrom3D(points, radius, tubular = 48, radial = 8) {
   return new THREE.TubeGeometry(curve, tubular, radius, radial, false);
 }
 
+/** 납작한 사각 단면의 바로 된 다리: 곡선을 따라 도형을 밀어낸다 */
+function barAlongPath(points, w, h, steps = 56) {
+  const curve = new THREE.CatmullRomCurve3(points, false, 'catmullrom', 0.2);
+  const hw = w / 2;
+  const hh = h / 2;
+  const r = Math.min(hw, hh) * 0.55;
+  const s = new THREE.Shape();
+  s.moveTo(-hw + r, -hh);
+  s.lineTo(hw - r, -hh);
+  s.quadraticCurveTo(hw, -hh, hw, -hh + r);
+  s.lineTo(hw, hh - r);
+  s.quadraticCurveTo(hw, hh, hw - r, hh);
+  s.lineTo(-hw + r, hh);
+  s.quadraticCurveTo(-hw, hh, -hw, hh - r);
+  s.lineTo(-hw, -hh + r);
+  s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+  return new THREE.ExtrudeGeometry(s, { steps, extrudePath: curve, bevelEnabled: false });
+}
+
 function extrudeRing(rxO, ryO, rxI, ryI, p, depth, bevel = 0.05) {
   const shape = new THREE.Shape(sePoints(rxO, ryO, p, 96));
   const hole = new THREE.Path(sePoints(rxI, ryI, p, 96).reverse());
@@ -469,8 +488,8 @@ function makeCombiRound() {
     );
     g.add(padArm);
     const pad = new THREE.Mesh(OC_SPHERE, M.pad);
-    pad.scale.set(0.3, 0.42, 0.11);
-    pad.position.set(side * 1.2, -0.68, 0.5);
+    pad.scale.set(0.24, 0.34, 0.09);
+    pad.position.set(side * 1.14, -0.8, 0.46);
     pad.rotation.set(0.2, side * 0.35, side * 0.15);
     g.add(pad);
 
@@ -525,7 +544,7 @@ function makeSquare() {
   const ry = 2.18;
   const p = 3.4;
 
-  const ringGeo = extrudeRing(rx, ry, rx - 0.4, ry - 0.4, p, 0.46, 0.055);
+  const ringGeo = extrudeRing(rx, ry, rx - 0.34, ry - 0.34, p, 0.44, 0.05);
   const lensShape = new THREE.Shape(sePoints(rx - 0.26, ry - 0.26, p, 96));
   const lensGeo = new THREE.ShapeGeometry(lensShape, 10);
 
@@ -544,22 +563,15 @@ function makeSquare() {
     g.add(hinge);
 
     // 다리 (두툼한 플라스틱)
-    const tGeo = new THREE.TubeGeometry(
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(side * 5.92, 1.3, -0.25),
-        new THREE.Vector3(side * 6.5, 1.22, -2.4),
-        new THREE.Vector3(side * 6.95, 1.05, -5.6),
-        new THREE.Vector3(side * 6.95, 0.72, -8.6),
-        new THREE.Vector3(side * 6.7, 0.1, -10.9),
-        new THREE.Vector3(side * 6.25, -1.05, -12.3),
-        new THREE.Vector3(side * 6.0, -2.0, -12.7),
-      ], false, 'catmullrom', 0.2),
-      56,
-      0.56,
-      8,
-      false
-    );
-    tGeo.scale(0.6, 0.92, 1);
+    const tGeo = barAlongPath([
+      new THREE.Vector3(side * 5.92, 1.3, -0.25),
+      new THREE.Vector3(side * 6.5, 1.22, -2.4),
+      new THREE.Vector3(side * 6.95, 1.05, -5.6),
+      new THREE.Vector3(side * 6.95, 0.72, -8.6),
+      new THREE.Vector3(side * 6.7, 0.1, -10.9),
+      new THREE.Vector3(side * 6.25, -1.05, -12.3),
+      new THREE.Vector3(side * 6.0, -2.0, -12.75),
+    ], 0.44, 0.3);
     g.add(new THREE.Mesh(tGeo, M.plastic));
   }
 
