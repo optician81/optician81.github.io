@@ -620,6 +620,22 @@ function makeBrowline() {
     hinge.position.set(side * 5.42, 1.1, -0.03);
     g.add(hinge);
 
+    // 코받침 (골드 금속 프레임)
+    const padArm = new THREE.Mesh(
+      tubeFrom3D([
+        new THREE.Vector3(side * 1.55, 0.42, 0.02),
+        new THREE.Vector3(side * 1.38, -0.1, 0.24),
+        new THREE.Vector3(side * 1.28, -0.62, 0.4),
+      ], 0.026, 20, 6),
+      M.gold
+    );
+    g.add(padArm);
+    const pad = new THREE.Mesh(OC_SPHERE, M.pad);
+    pad.scale.set(0.24, 0.34, 0.09);
+    pad.position.set(side * 1.18, -0.78, 0.44);
+    pad.rotation.set(0.2, side * 0.35, side * 0.15);
+    g.add(pad);
+
     const temple = new THREE.Mesh(
       tubeFrom3D([
         new THREE.Vector3(side * 5.42, 1.08, -0.06),
