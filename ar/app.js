@@ -748,12 +748,18 @@ function applyResult(res) {
     pose.scale += (scale - pose.scale) * CFG.smooth;
   }
 
-  glassesRoot.position.set(pose.pos.x, pose.pos.y + state.adjustY, pose.pos.z);
-  glassesRoot.quaternion.copy(pose.quat);
-  glassesRoot.scale.setScalar(pose.scale * state.adjustS);
+  applyFit();
 
   state.tracking = true;
   state.lastSeen = performance.now();
+}
+
+/** 현재 포즈 + 사용자 미세조절 값을 글라스 그룹에 반영 */
+function applyFit() {
+  if (!glassesRoot) return;
+  glassesRoot.position.set(pose.pos.x, pose.pos.y + state.adjustY, pose.pos.z);
+  glassesRoot.quaternion.copy(pose.quat);
+  glassesRoot.scale.setScalar(pose.scale * state.adjustS);
 }
 
 function resetPose() {
@@ -994,15 +1000,21 @@ function bindUI() {
 
   els.rangeY.addEventListener('input', () => {
     state.adjustY = Number(els.rangeY.value);
+    applyFit();
+    if (state.phase === 'demo') renderOnce();
   });
   els.rangeS.addEventListener('input', () => {
     state.adjustS = Number(els.rangeS.value);
+    applyFit();
+    if (state.phase === 'demo') renderOnce();
   });
   $('btnResetAdjust').addEventListener('click', () => {
     state.adjustY = 0;
     state.adjustS = 1;
     els.rangeY.value = '0';
     els.rangeS.value = '1';
+    applyFit();
+    if (state.phase === 'demo') renderOnce();
   });
 
   $('btnShot').addEventListener('click', takeSnapshot);
@@ -1091,6 +1103,8 @@ function boot() {
     dbgEl.textContent = 'booting…';
     document.body.appendChild(dbgEl);
   }
+
+  setTimeout(refreshDebug, 300);
 
   window.__ar = {
     status: () => ({
