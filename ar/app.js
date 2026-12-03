@@ -395,7 +395,7 @@ function extrudeBand(rxO, ryO, rxI, ryI, p, a0, a1, depth, bevel = 0.04) {
 function buildOccluders() {
   const g = new THREE.Group();
   const head = new THREE.Mesh(OC_SPHERE, M.occluderBack);
-  head.scale.set(6.55, 10.5, 8.0);
+  head.scale.set(6.45, 10.5, 8.0);
   head.position.set(0, -1.4, -6.0);
   head.renderOrder = 0;
   g.add(head);
@@ -436,8 +436,8 @@ function makeCombiRound() {
     g.add(rim);
 
     // 샴페인골드 외곽 림
-    const edgeOutline = outline.map((v) => v.clone().multiplyScalar(1.03));
-    const edge = new THREE.Mesh(tubeFrom2D(edgeOutline, 0.036, true, 150, 6), M.champagne);
+    const edgeOutline = outline.map((v) => v.clone().multiplyScalar(1.032));
+    const edge = new THREE.Mesh(tubeFrom2D(edgeOutline, 0.045, true, 150, 6), M.champagne);
     edge.position.set(side * cx, 0, -0.015);
     g.add(edge);
 
@@ -478,12 +478,12 @@ function makeCombiRound() {
     const temple = new THREE.Mesh(
       tubeFrom3D([
         new THREE.Vector3(side * 5.44, 1.15, -0.06),
-        new THREE.Vector3(side * 5.95, 1.1, -1.6),
-        new THREE.Vector3(side * 6.35, 1.0, -4.5),
-        new THREE.Vector3(side * 6.45, 0.75, -7.8),
-        new THREE.Vector3(side * 6.25, 0.25, -10.4),
-        new THREE.Vector3(side * 5.85, -0.9, -12.0),
-        new THREE.Vector3(side * 5.55, -1.9, -12.6),
+        new THREE.Vector3(side * 6.15, 1.1, -1.7),
+        new THREE.Vector3(side * 6.8, 1.0, -4.6),
+        new THREE.Vector3(side * 6.98, 0.75, -7.9),
+        new THREE.Vector3(side * 6.85, 0.25, -10.4),
+        new THREE.Vector3(side * 6.35, -0.9, -12.0),
+        new THREE.Vector3(side * 6.02, -1.9, -12.6),
       ], 0.082, 56, 7),
       M.blackMetal
     );
@@ -492,9 +492,9 @@ function makeCombiRound() {
     // 귀걸이 팁 (플라스틱 슬리브)
     const tip = new THREE.Mesh(
       tubeFrom3D([
-        new THREE.Vector3(side * 6.18, 0.4, -10.9),
-        new THREE.Vector3(side * 5.85, -0.9, -12.0),
-        new THREE.Vector3(side * 5.53, -1.95, -12.62),
+        new THREE.Vector3(side * 6.7, 0.4, -10.9),
+        new THREE.Vector3(side * 6.35, -0.9, -12.0),
+        new THREE.Vector3(side * 6.0, -1.95, -12.62),
       ], 0.135, 24, 8),
       M.plastic
     );
@@ -547,12 +547,12 @@ function makeSquare() {
     const tGeo = new THREE.TubeGeometry(
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(side * 5.92, 1.3, -0.25),
-        new THREE.Vector3(side * 6.3, 1.22, -2.4),
-        new THREE.Vector3(side * 6.5, 1.05, -5.6),
-        new THREE.Vector3(side * 6.42, 0.72, -8.6),
-        new THREE.Vector3(side * 6.15, 0.1, -10.9),
-        new THREE.Vector3(side * 5.75, -1.05, -12.3),
-        new THREE.Vector3(side * 5.5, -2.0, -12.7),
+        new THREE.Vector3(side * 6.5, 1.22, -2.4),
+        new THREE.Vector3(side * 6.95, 1.05, -5.6),
+        new THREE.Vector3(side * 6.95, 0.72, -8.6),
+        new THREE.Vector3(side * 6.7, 0.1, -10.9),
+        new THREE.Vector3(side * 6.25, -1.05, -12.3),
+        new THREE.Vector3(side * 6.0, -2.0, -12.7),
       ], false, 'catmullrom', 0.2),
       56,
       0.56,
@@ -609,12 +609,12 @@ function makeBrowline() {
     const temple = new THREE.Mesh(
       tubeFrom3D([
         new THREE.Vector3(side * 5.42, 1.08, -0.06),
-        new THREE.Vector3(side * 5.95, 1.02, -1.8),
-        new THREE.Vector3(side * 6.35, 0.92, -4.8),
-        new THREE.Vector3(side * 6.45, 0.7, -8.0),
-        new THREE.Vector3(side * 6.22, 0.2, -10.5),
-        new THREE.Vector3(side * 5.82, -0.95, -12.0),
-        new THREE.Vector3(side * 5.52, -1.95, -12.62),
+        new THREE.Vector3(side * 6.15, 1.02, -1.9),
+        new THREE.Vector3(side * 6.8, 0.92, -4.9),
+        new THREE.Vector3(side * 6.98, 0.7, -8.1),
+        new THREE.Vector3(side * 6.82, 0.2, -10.5),
+        new THREE.Vector3(side * 6.3, -0.95, -12.0),
+        new THREE.Vector3(side * 6.0, -1.95, -12.62),
       ], 0.075, 56, 7),
       M.gold
     );
@@ -622,9 +622,9 @@ function makeBrowline() {
 
     const tip = new THREE.Mesh(
       tubeFrom3D([
-        new THREE.Vector3(side * 6.16, 0.34, -10.95),
-        new THREE.Vector3(side * 5.82, -0.95, -12.0),
-        new THREE.Vector3(side * 5.5, -2.0, -12.64),
+        new THREE.Vector3(side * 6.75, 0.34, -10.95),
+        new THREE.Vector3(side * 6.3, -0.95, -12.0),
+        new THREE.Vector3(side * 5.98, -2.0, -12.64),
       ], 0.125, 24, 8),
       M.plastic
     );
@@ -704,7 +704,7 @@ function applyResult(res) {
   const dyW = (eyeL.y - eyeR.y) * 2 * tanHalf * D;
   const targetSpan = Math.hypot(dxW, dyW);
   let scale = targetSpan / modelSpan;
-  scale = THREE.MathUtils.clamp(scale, 0.82, 1.4);
+  scale = THREE.MathUtils.clamp(scale, 0.6, 2.8);
 
   if (!pose.ready) {
     pose.quat.copy(q);
@@ -896,12 +896,12 @@ function loadImage(src) {
   });
 }
 
-async function startDemo() {
+async function startDemo(src = './demo-face.jpg') {
   showLoading('샘플 사진 준비 중…', 20);
   try {
     setupScene();
     const mp = await ensureLandmarker();
-    const img = await loadImage('./demo-face.jpg');
+    const img = await loadImage(src);
     await mp.setOptions({ runningMode: 'IMAGE' });
 
     sourceEl = img;
@@ -1078,8 +1078,10 @@ function boot() {
 
   if (params.has('demo')) {
     const f = Number(params.get('model') || 0);
+    const dv = params.get('demo');
+    const src = dv && dv !== '1' && dv !== '' ? `./${dv}` : './demo-face.jpg';
     setTimeout(async () => {
-      await startDemo();
+      await startDemo(src);
       if (f) selectModel(f);
     }, 60);
   }
