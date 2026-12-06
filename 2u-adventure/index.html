@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="2U ADVENTURE" />
+    <meta name="theme-color" content="#ffb3d1" />
+    <title>2U ADVENTURE — YUNA &amp; YUJU 무지개 핑 모험</title>
+    <meta
+      name="description"
+      content="YUNA와 YUJU가 무지개 핑들의 세상을 모험하는 쿼터뷰 액션 RPG. 폰과 PC에서 바로 플레이하세요."
+    />
+    <meta property="og:title" content="2U ADVENTURE" />
+    <meta property="og:description" content="무지개 보석 7개를 모아 용을 물리치고 무지개를 띄워요!" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Jua&display=swap"
+    />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      // Keep Android Chrome's "install app" prompt so the home screen can offer it (installed app = no address bar).
+      window.__installPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        window.__installPrompt = e;
+        window.dispatchEvent(new Event("2u-installable"));
+      });
+    </script>
+    <script type="module" crossorigin src="./assets/index-f82GFEPX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwmBa99B.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
